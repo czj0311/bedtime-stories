@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>晚安故事 · 手把手设置</title>
+<style>
+:root{--navy:#0b1026;--navy2:#101739;--gold:#ddc083;--goldbg:#f3e6c8;--ink:#1d2440;--dim:#5c6488;--line:#e2e5f0;--ok:#2f7d5d;--warn:#b4553f;--bg:#f6f7fc;}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;padding:0 0 60px;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-size:16px;line-height:1.75}
+.wrap{max-width:680px;margin:0 auto;padding:0 16px}
+header{background:linear-gradient(160deg,var(--navy),var(--navy2));color:#f4efe2;padding:28px 16px 30px;text-align:center;border-radius:0 0 24px 24px}
+header h1{margin:0 0 6px;font-size:24px;letter-spacing:.08em}
+header p{margin:0;color:#b9c1e0;font-size:14px}
+.hero{margin:18px auto 0;max-width:680px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;box-shadow:0 4px 18px rgba(16,23,57,.06)}
+.hero b{color:var(--warn)}
+.step{background:#fff;border:1px solid var(--line);border-radius:16px;margin:18px 0;padding:18px 18px 20px;box-shadow:0 4px 18px rgba(16,23,57,.05)}
+.step h2{margin:0 0 12px;font-size:19px;display:flex;align-items:center;gap:10px}
+.num{display:inline-grid;place-items:center;width:30px;height:30px;flex:0 0 30px;border-radius:50%;background:var(--navy);color:var(--gold);font-size:15px}
+.tag{font-size:12px;font-weight:400;color:var(--dim);background:#f0f2fa;border-radius:999px;padding:3px 10px}
+.step p{margin:8px 0}
+.step ol,.step ul{padding-left:22px;margin:8px 0}
+.step li{margin:7px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:12px 18px;margin:6px 8px 6px 0;border:none;border-radius:12px;background:var(--navy);color:var(--goldbg);font-size:16px;font-weight:600;cursor:pointer;text-decoration:none}
+.btn.alt{background:var(--goldbg);color:var(--navy)}
+.btn:active{transform:scale(.98)}
+pre{background:#f4f6fc;border:1px solid var(--line);border-radius:12px;padding:14px;overflow:auto;font-size:13px;line-height:1.6;white-space:pre-wrap;word-break:break-all;font-family:ui-monospace,Menlo,Consolas,monospace}
+.good{color:var(--ok);font-weight:600}
+.bad{color:var(--warn);font-weight:600}
+.note{background:#fffaf0;border-left:4px solid var(--gold);padding:10px 14px;border-radius:0 10px 10px 0;margin:12px 0;font-size:14.5px}
+.done{display:flex;align-items:center;gap:10px;margin-top:16px;padding:12px 14px;background:#f4f8f5;border:1px solid #d8e9dd;border-radius:12px;cursor:pointer;font-weight:600;color:var(--ok)}
+.done input{width:22px;height:22px;accent-color:var(--ok)}
+textarea{width:100%;min-height:140px;padding:12px;border:1px solid var(--line);border-radius:12px;font-size:16px;font-family:ui-monospace,Menlo,Consolas,monospace;line-height:1.5;resize:vertical}
+a.inline{color:#2b4a9b}
+footer{text-align:center;color:var(--dim);font-size:13px;margin-top:26px}
+.qa{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:18px 0}
+.qa h2{margin:0 0 10px;font-size:18px}
+.qa details{border-top:1px solid var(--line);padding:9px 0}
+.qa summary{cursor:pointer;font-weight:600}
+.qa details p{margin:8px 0 2px;color:var(--dim);font-size:14.5px}
+@media(max-width:420px){.btn{width:100%;margin-right:0}.step{padding:16px 14px}}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>晚安故事 · 手把手设置</h1>
+  <p>一共 4 步 · 每步做完打个勾 · 卡住就把红字发给我</p>
+</header>
+
+<div class="wrap">
+
+  <div class="hero">
+    <b>先说清楚：</b>第 1 步请用<b>电脑</b>做（手机屏幕太小容易点错），第 2～4 步用<b>三台手机</b>做。
+    整套做完大约 10 分钟。第 1 步不做，上传会一直失败。
+  </div>
+
+  <!-- STEP 1 -->
+  <section class="step">
+    <h2><span class="num">1</span>补一次数据库权限 <span class="tag">电脑 · 约 2 分钟</span></h2>
+    <p>这一步只改权限，<b>不会动你们的任何故事</b>，可以放心执行。</p>
+    <ol>
+      <li>点下面第一个按钮<b>复制补丁</b>（会提示「已复制」）。</li>
+      <li>点第二个按钮，会打开 Supabase 的 SQL 编辑器；如果要求登录，就用你注册时的邮箱密码登录。</li>
+      <li>如果打开后不是空白编辑框：看左侧菜单，找 <b>SQL Editor</b>（图标像一叠纸/终端），点它，再点 <b>New query</b> /「新建查询」。</li>
+      <li>点一下中间那块<b>空白的大输入框</b>，按 <b>Ctrl + V</b> 粘贴（Mac 是 ⌘ + V）。框里应该出现下面这几行英文。</li>
+      <li>点右下角绿色的 <b>Run</b> 按钮（或按 Ctrl + Enter）。</li>
+    </ol>
+
+    <button class="btn" id="copySql">① 复制补丁 SQL</button>
+    <a class="btn alt" href="https://supabase.com/dashboard/project/ygvaqsjgisitmxjaezvp/sql/new" target="_blank" rel="noopener">② 打开 Supabase 编辑器</a>
+
+    <pre id="sqlText">grant insert (id) on table public.stories to authenticated;
+grant update (updated_at) on table public.story_states to authenticated;
+
+select
+  has_column_privilege('authenticated', 'public.stories', 'id', 'INSERT')             as stories_id_insert_ok,
+  has_column_privilege('authenticated', 'public.stories', 'content_cipher', 'INSERT')  as stories_cipher_insert_ok,
+  has_column_privilege('authenticated', 'public.story_states', 'updated_at', 'UPDATE') as states_updated_at_ok;</pre>
+
+    <div class="note">
+      <b>怎么算成功：</b>下方出现一个结果表格，三列
+      <span class="good">stories_id_insert_ok / stories_cipher_insert_ok / states_updated_at_ok 都是 true</span>，
+      或者提示 <span class="good">Success</span>。<br>
+      <b>如果是红字：</b>别改任何东西，把红色那段字原样复制发给我，我来看。
+    </div>
+
+    <label class="done"><input type="checkbox" data-step="1"> 第 1 步做完了</label>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="step">
+    <h2><span class="num">2</span>让三台手机换到新版 <span class="tag">手机 · 每台 1 分钟</span></h2>
+    <p>旧版会把旧设置「记」在手机里，所以要先清一次。<b>三台都要做</b>：你的小米、她的苹果、华为。</p>
+    <ol>
+      <li>用手机浏览器打开 App（点下面按钮），<b>下拉刷新两次</b>：安卓从页面顶部往下拉；iPhone 在 Safari 里同样下拉，或点地址栏右边的刷新箭头。</li>
+      <li>找到<b>齿轮</b>：页面最上面「晚安故事」标题下面、月亮图标下方那一排，右边那个小齿轮 ⚙️（旁边有个「已连接 / 待同步」的小胶囊）。点它。</li>
+      <li>弹窗最下面一排按钮里，应该有一个 <b>「网络诊断」</b>。<br>
+        <span class="bad">如果没有这个按钮</span> → 说明还是旧版：直接回到 App 页面再刷新两次，或者看第 3 步里的「强制更新缓存」。</li>
+      <li>点「网络诊断」，看第一行：<span class="good">构建：2026-11-15.1</span> 就是新版；显示「未知」就是旧版，需要强制更新。</li>
+    </ol>
+    <a class="btn" href="https://czj0311.github.io/bedtime-stories/" target="_blank" rel="noopener">打开晚安故事 App</a>
+    <div class="note">
+      <b>强制更新的办法：</b>在「网络诊断」弹窗里点 <b>「强制更新缓存」</b>，页面会自动重载；重载后再点一次齿轮 → 网络诊断，确认构建号是 <b>2026-11-15.1</b>。
+      如果连「网络诊断」都找不到，就在手机浏览器里把这个网址重新输一遍再打开，然后连刷两次。
+    </div>
+    <label class="done"><input type="checkbox" data-step="2"> 第 2 步做完了（三台都确认是新版）</label>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="step">
+    <h2><span class="num">3</span>跑诊断并发给我 <span class="tag">手机 · 每台每个网络 1 次</span></h2>
+    <ol>
+      <li>齿轮 → <b>网络诊断</b> → 等几秒，会出现一大段文字。</li>
+      <li>点弹窗里的 <b>「复制结果」</b>，看到「诊断结果已复制」就成功了。</li>
+      <li>回到跟我聊天的窗口，长按输入框 → <b>粘贴</b> → 发送。</li>
+      <li>也可以先粘贴到下面这个框里存着，免得切来切去弄丢。</li>
+    </ol>
+    <p><b>请至少做这 4 次</b>（每次都把结果发我，标上是哪台、什么网络）：</p>
+    <ul>
+      <li>① 你的小米 · WiFi · 你的账号</li>
+      <li>② 她的苹果 · WiFi · 她的账号</li>
+      <li>③ 华为 · WiFi · 你的账号</li>
+      <li>④ 华为 · 移动数据 · 你的账号</li>
+    </ul>
+    <div class="note">
+      这样我才能看出：是<b>账号</b>的问题、<b>苹果设备</b>的问题，还是<b>那个 WiFi</b>的问题。
+      结果里 <span class="good">HTTP 401 / 42501 也算「网络通」</span>，只有写着 <span class="bad">✗ 无法连接</span> 才是被网络拦了。
+    </div>
+    <textarea id="diagBox" placeholder="把「复制结果」的内容粘贴到这里存着…"></textarea>
+    <button class="btn alt" id="makeSummary">生成给我的汇总（一键复制）</button>
+    <label class="done"><input type="checkbox" data-step="3"> 第 3 步做完了（诊断结果已发我）</label>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="step">
+    <h2><span class="num">4</span>测试上传 &amp; 补传故事 <span class="tag">手机 · 1 分钟</span></h2>
+    <ol>
+      <li>在<b>你自己的手机</b>上，齿轮 → 网络诊断 → 点 <b>「测试上传」</b>。</li>
+      <li>看输出里 <b>[stories INSERT]</b> 那一行：
+        <span class="good">✓ 成功</span> 就说明同步修好了；
+        <span class="bad">✗ permission denied</span> 说明第 1 步的补丁没执行成功，回去重做第 1 步。</li>
+      <li>点「关闭」，回到齿轮弹窗，点 <b>「重试同步」</b>。之前显示「同步失败」的故事会重新上传。</li>
+      <li>成功的样子：故事列表里的红色「同步失败」角标消失；另一台手机几秒内出现这条故事、并且能播放。</li>
+    </ol>
+    <div class="note">如果「重试同步」按钮没出现，说明当前没有待补传的失败故事，直接新录一条 10 秒的试试即可。</div>
+    <label class="done"><input type="checkbox" data-step="4"> 第 4 步做完了（两边都能看到新故事）</label>
+  </section>
+
+  <section class="qa">
+    <h2>卡住了？看这里</h2>
+    <details><summary>找不到齿轮 / 找不到「网络诊断」按钮</summary>
+      <p>说明手机还在用旧版。回到第 2 步：刷新两次，或者把网址重新输一遍打开；有「网络诊断」就用里面的「强制更新缓存」。</p>
+    </details>
+    <details><summary>第 1 步点 Run 后出现红字</summary>
+      <p>不要改 SQL，也不要重试别的按钮。把红色文字完整复制发我即可，我会按报错给新的语句。</p>
+    </details>
+    <details><summary>Supabase 打开要登录，我不记得密码</summary>
+      <p>用注册时的邮箱走「忘记密码」重设；重设完再回这个页面点第 1 步的直达链接。这个密码是 Supabase 控制台的密码，和 App 里你们俩的登录密码不是一回事。</p>
+    </details>
+    <details><summary>她的苹果设备还是登不上</summary>
+      <p>先做一次对照：在<b>你的小米</b>上用<b>她的账号</b>登录。如果你的手机也登不上，就是账号没建好（去 Supabase → Authentication → Users 检查账号是否存在、是否 Confirmed、密码对不对），跟苹果没关系。</p>
+    </details>
+    <details><summary>WiFi 还是不行、流量可以</summary>
+      <p>手机 WiFi 设置里把 DNS 改成手动，填 <b>223.5.5.5</b> 和 <b>119.29.29.29</b>；再关掉该 WiFi 的 IPv6 试一次。校园网/酒店 WiFi 要先在浏览器完成一次上网认证。</p>
+    </details>
+  </section>
+
+  <footer>晚安故事 · 设置向导 · 构建 2026-11-15.1</footer>
+</div>
+
+<script>
+(function(){
+  var q = function(s){ return document.querySelector(s); };
+  var KEY = 'bs-setup-guide';
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch(e){}
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch(e){} }
+
+  Array.prototype.forEach.call(document.querySelectorAll('[data-step]'), function(box){
+    var k = 'step' + box.dataset.step;
+    box.checked = !!saved[k];
+    box.addEventListener('change', function(){ saved[k] = box.checked; save(); });
+  });
+  var diag = q('#diagBox');
+  if (saved.diag) diag.value = saved.diag;
+  diag.addEventListener('input', function(){ saved.diag = diag.value; save(); });
+
+  function copy(text, okMsg){
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function(){ alert(okMsg); }, function(){ fallback(text, okMsg); });
+    } else fallback(text, okMsg);
+  }
+  function fallback(text, okMsg){
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); alert(okMsg); } catch(e){ alert('复制失败，请长按选中文字手动复制'); }
+    document.body.removeChild(ta);
+  }
+
+  q('#copySql').addEventListener('click', function(){
+    copy(q('#sqlText').textContent.trim(), '已复制！现在去 Supabase 编辑器，点空白输入框粘贴，再点 Run。');
+  });
+
+  q('#makeSummary').addEventListener('click', function(){
+    var names = {1:'① 补数据库权限',2:'② 三台手机换新版',3:'③ 跑诊断',4:'④ 测试上传与补传'};
+    var s = '【晚安故事 设置进度】\n';
+    Object.keys(names).forEach(function(k){
+      s += names[k] + '：' + (saved['step'+k] ? '已完成' : '未完成') + '\n';
+    });
+    s += '\n【诊断结果】\n' + (diag.value.trim() || '（还没粘贴）');
+    copy(s, '汇总已复制！回到聊天窗口长按输入框粘贴发给我即可。');
+  });
+})();
+</script>
+</body>
+</html>

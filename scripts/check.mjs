@@ -50,6 +50,12 @@ const insGrant = schemaSql.match(/grant insert \(([\s\S]*?)\) on table public\.s
 ok(!!insGrant && /\bid\b/.test(insGrant[1]),
   'stories 的 INSERT 列授权必须包含 id（客户端显式写主键，否则上传必报 42501）');
 ok(exists('supabase/patch-grants.sql'), '缺少一次性权限补丁 supabase/patch-grants.sql');
+ok(exists('docs/TROUBLESHOOTING.md'), '缺少多设备排查文档 docs/TROUBLESHOOTING.md');
+ok(exists('docs/setup-guide.html'), '缺少手把手设置向导 docs/setup-guide.html');
+const guide = read('docs/setup-guide.html');
+for (const s of ['grant insert (id) on table public.stories to authenticated;', '2026-11-15.1', 'copySql', 'makeSummary']) {
+  ok(guide.includes(s), `设置向导缺少关键内容：${s}`);
+}
 ok(/网络优先|network.first/i.test(sw) && /config\\?\.js/.test(sw),
   'Service Worker 必须对应用外壳网络优先，且单独处理 config.js');
 ok(/build-vendor|bedtime-stories-v\d/.test(sw), 'Service Worker 缓存版本未设置');

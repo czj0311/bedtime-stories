@@ -2,6 +2,8 @@
 
 适用版本：构建 `2026-11-15.1` 及以上。
 
+> **不想看文档？打开 [手把手设置向导](setup-guide.html)**（在线版：https://czj0311.github.io/bedtime-stories/docs/setup-guide.html ）：一键复制补丁 SQL、直达 Supabase 编辑器、每步打勾、生成汇总发给我。下面这份是完整原理与排查表。
+
 ## 一、结论速览
 
 | 现象 | 根本原因 | 归属 | 修复 |
