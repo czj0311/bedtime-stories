@@ -61,6 +61,8 @@ ok(/网络优先|network.first/i.test(sw) && /config\\?\.js/.test(sw),
   'Service Worker 必须对应用外壳网络优先，且单独处理 config.js');
 ok(/build-vendor|bedtime-stories-v\d/.test(sw), 'Service Worker 缓存版本未设置');
 ok(html.includes('js/14-diagnostics.js'), '缺少设备诊断模块引用');
+ok(/重新初始化云端/.test(html) && /diagReinitBtn/.test(html), '缺少「重新初始化云端」入口');
+ok(/ensureVendor/.test(read('js/14-diagnostics.js')), '诊断模块缺少运行库自动重载能力');
 ok(html.includes('media="print" onload'), '外部字体必须非阻塞加载，否则弱网会卡住首屏');
 ok(/getLastError/.test(cloud) && /recordError/.test(cloud), '上传失败原因必须被记录，不能只显示「同步失败」');
 

@@ -50,6 +50,11 @@ const CloudSync = (() => {
   }
 
   function recordError(stage, err) {
+    if (!err) {
+      st.lastError = null;
+      try { localStorage.removeItem('bs-last-sync-error'); } catch (e) {}
+      return null;
+    }
     const msg = (err && err.message) || String(err || '未知错误');
     st.lastError = { at: Date.now(), stage, message: msg };
     try { localStorage.setItem('bs-last-sync-error', JSON.stringify(st.lastError)); } catch (e) {}
@@ -100,8 +105,22 @@ const CloudSync = (() => {
 
   /* ---- 初始化 ---- */
   async function init() {
-    if (!BedtimeCrypto.isSupported()) { st.phase = 'nosupport'; notify('nosupport'); return; }
+    if (typeof BedtimeConfig === 'undefined') {
+      st.phase = 'unconfigured';
+      recordError('初始化', new Error('config.js 没有加载（可能仍在用旧缓存，请强制更新）'));
+      notify('unconfigured'); return;
+    }
+    if (!BedtimeCrypto.isSupported()) {
+      st.phase = 'nosupport';
+      recordError('初始化', new Error('此设备的浏览器缺少 Web 加密能力'));
+      notify('nosupport'); return;
+    }
     if (!configured()) { st.phase = 'unconfigured'; notify('unconfigured'); return; }
+    if (!window.BedtimeVendor || typeof window.BedtimeVendor.createClient !== 'function') {
+      st.phase = 'unconfigured';
+      recordError('初始化', new Error('云端运行库未加载（vendor/runtime.js）。请点「重新初始化」或「强制更新缓存」'));
+      notify('unconfigured'); return;
+    }
 
     try {
       st.client = window.BedtimeVendor.createClient(
@@ -112,8 +131,11 @@ const CloudSync = (() => {
         } }
       );
     } catch (e) {
-      st.phase = 'unconfigured'; notify('unconfigured'); return;
+      st.phase = 'unconfigured';
+      recordError('初始化', e);
+      notify('unconfigured'); return;
     }
+    recordError('初始化', null); // 初始化成功，清除旧错误
 
     st.client.auth.onAuthStateChange((_ev, session) => { restoreSession(); });
 

@@ -110,6 +110,7 @@
 
     const lastErr = (typeof CloudSync !== 'undefined' && CloudSync.getLastError) ? CloudSync.getLastError() : null;
     line('最近同步错误：' + (lastErr ? `[${lastErr.stage}] ${lastErr.message}` : '无'));
+    line('运行库 BedtimeVendor：' + ((window.BedtimeVendor && typeof window.BedtimeVendor.createClient === 'function') ? '已加载 ✓' : '未加载 ✗（点「重新初始化云端」或「强制更新缓存」）'));
     line('待同步条数：' + (snap ? snap.pendingUploads : '?'));
     return { cfg, token, st };
   }
@@ -229,6 +230,44 @@
       catch (e2) { toast('复制失败，请长按选择文本'); }
       document.body.removeChild(ta);
     }
+  });
+  function ensureVendor() {
+    return new Promise(resolve => {
+      if (window.BedtimeVendor && typeof window.BedtimeVendor.createClient === 'function') {
+        resolve(true); return;
+      }
+      line('运行库缺失，正在从网络重新加载…');
+      const s = document.createElement('script');
+      s.src = './vendor/runtime.js?r=' + Date.now();
+      s.onload = () => resolve(!!(window.BedtimeVendor && typeof window.BedtimeVendor.createClient === 'function'));
+      s.onerror = () => resolve(false);
+      document.head.appendChild(s);
+      setTimeout(() => resolve(!!(window.BedtimeVendor && typeof window.BedtimeVendor.createClient === 'function')), 12000);
+    });
+  }
+  $('#diagReinitBtn').addEventListener('click', async () => {
+    const btn = $('#diagReinitBtn');
+    btn.disabled = true;
+    line('');
+    line('--- 重新初始化云端 ---');
+    const loaded = await ensureVendor();
+    line('运行库 BedtimeVendor：' + (loaded ? '已加载 ✓' : '仍无法加载 ✗'));
+    line('config.js：' + ((typeof BedtimeConfig !== 'undefined' && BedtimeConfig.SUPABASE_URL && BedtimeConfig.SUPABASE_ANON_KEY) ? '已配置 ✓' : '未配置 ✗'));
+    if (typeof CloudSync !== 'undefined') {
+      try {
+        await CloudSync.init();
+        const s = CloudSync.snapshot();
+        line('重新初始化后状态：' + s.phase);
+        const e = CloudSync.getLastError && CloudSync.getLastError();
+        line('错误：' + (e ? e.message : '无'));
+        line(s.phase === 'signedout' || s.phase === 'locked' || s.phase === 'ready'
+          ? '✓ 云端已恢复！关闭弹窗，重新登录即可。'
+          : '仍未恢复。若显示「运行库未加载」，请点「强制更新缓存」；若显示网络类错误，请检查当前网络。');
+      } catch (e) {
+        line('重新初始化抛错：' + ((e && e.message) || e));
+      }
+    }
+    btn.disabled = false;
   });
   $('#diagForceBtn').addEventListener('click', async () => {
     toast('正在清除缓存…');
