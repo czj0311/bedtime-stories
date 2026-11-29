@@ -40,6 +40,7 @@ ok(html.includes('js/11-crypto.js'), '缺少加密模块引用');
 ok(html.includes('js/12-cloud.js'), '缺少云端模块引用');
 ok(html.includes('js/13-account.js'), '缺少账号模块引用');
 const cloud = read('js/12-cloud.js');
+ok(/paused|Restore project/.test(read('js/14-diagnostics.js')), '诊断模块应能识别项目暂停状态');
 ok(/Array\.isArray\(data\)/.test(cloud), '12-cloud.js 必须兼容 PostgREST 对 RETURNS TABLE 返回数组的形态');
 ok(/completeSetup/.test(cloud) && /completeSetup/.test(read('js/13-account.js')),
   '缺少「创建者补完口令设置」恢复路径');

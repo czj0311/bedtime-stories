@@ -24,9 +24,11 @@
       const r = await fetch(url, Object.assign({ signal: ctrl ? ctrl.signal : undefined }, opts || {}));
       const ms = Math.round(performance.now() - t0);
       let body = '';
-      try { body = (await r.text()).slice(0, 220); } catch (e) {}
-      line(`[${label}] HTTP ${r.status} · ${ms}ms · ${body || '(无响应体)'}`);
-      return { ok: true, status: r.status, ms };
+      try { body = (await r.text()).slice(0, 400); } catch (e) {}
+      const paused = /paused|inactive|suspended|restore your project|project.*(not available|unavailable)/i.test(body)
+        || r.status === 503;
+      line(`[${label}] HTTP ${r.status} · ${ms}ms · ${body || '(无响应体)'}${paused ? '  ⚠️疑似项目暂停' : ''}`);
+      return { ok: true, status: r.status, ms, paused, body };
     } catch (e) {
       const ms = Math.round(performance.now() - t0);
       line(`[${label}] ✗ 无法连接 · ${ms}ms · ${(e && e.message) || e}`);
@@ -128,8 +130,15 @@
     results.push(await timedFetch(base + '/auth/v1/health', { headers }, 'Auth 登录服务'));
     results.push(await timedFetch(base + '/rest/v1/couples?select=id&limit=1', { headers }, 'REST 数据库'));
     results.push(await timedFetch(base + '/storage/v1/bucket', { headers }, 'Storage 存储'));
+    const paused = results.some(r => r && r.paused);
     const bad = results.filter(r => !r.ok).length;
-    if (bad) {
+    if (paused) {
+      line('');
+      line('★★ 结论：云端项目很可能已被暂停（免费项目闲置约 7 天会自动暂停）。');
+      line('★ 修复：登录 Supabase 控制台 → 打开项目 ygvaqsjgisitmxjaezvp →');
+      line('★ 顶部若显示 "Paused"，点 "Restore project" / "恢复项目"，等 1-2 分钟后再刷新 App 即可。');
+      line('★ 恢复后故事数据都还在，不会丢。');
+    } else if (bad) {
       line('结论：有 ' + bad + ' 项连不上 → 当前网络拦截了 supabase.co（切移动数据 / 改 DNS / 关掉 WiFi 的 IPv6 再试）。');
     } else {
       line('结论：三个云端端点均可达，网络层正常；若仍登录失败，问题在账号或浏览器存储。');
