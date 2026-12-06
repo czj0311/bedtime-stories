@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>晚安故事 · 同步急救</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;padding:18px;background:#0b1026;color:#f4efe2;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-size:16px;line-height:1.7}
+h1{font-size:22px;color:#eed8a9;margin:0 0 4px}
+.sub{color:#9aa3c8;font-size:14px;margin:0 0 20px}
+.card{background:rgba(15,21,50,.8);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:18px;margin:14px 0}
+.card h2{font-size:18px;color:#eed8a9;margin:0 0 10px}
+.btn{display:block;width:100%;min-height:48px;margin:8px 0;padding:12px;border:none;border-radius:12px;background:#eed8a9;color:#0b1026;font-size:16px;font-weight:700;cursor:pointer}
+.btn.ghost{background:transparent;color:#eed8a9;border:1px solid rgba(238,216,169,.4)}
+code,pre{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;word-break:break-all}
+pre{background:#060a1c;border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:12px;overflow:auto;white-space:pre-wrap;max-height:300px}
+ol,ul{padding-left:22px;margin:8px 0}
+li{margin:7px 0}
+.hl{color:#e9a39b;font-weight:600}
+.ok{color:#a9d8b8}
+.note{background:rgba(238,216,169,.08);border-left:3px solid #eed8a9;padding:10px 12px;border-radius:0 10px 10px 0;font-size:14px;color:#d9d3c2}
+</style>
+</head>
+<body>
+<h1>🌙 同步急救</h1>
+<p class="sub">专治「突然联不上云端 / 一直显示未配置 / 音频同步失败」</p>
+
+<div class="card">
+  <h2>第一步：确认云端项目有没有被暂停（最可能的原因）</h2>
+  <p>免费 Supabase 项目<span class="hl">闲置约 7 天会自动暂停</span>。你这次隔了两周，八成是这个。</p>
+  <ol>
+    <li>点下面按钮打开 Supabase（用你注册时的邮箱密码登录）。</li>
+    <li>进入项目后，看顶部有没有 <b>Paused</b> 字样。</li>
+    <li>如果有，点 <b>Restore project / 恢复项目</b>，等 1-2 分钟。</li>
+    <li data-vendor-backup>回到晚安故事 App，刷新，问题消失即完成。</li>
+  </ol>
+  <button class="btn" onclick="window.open('https://supabase.com/dashboard/project/ygvaqsjgisitmxjaezvp','_blank')">打开 Supabase 控制台</button>
+  <button class="btn ghost" onclick="window.open('https://czj0311.github.io/bedtime-stories/','_blank')">打开晚安故事 App</button>
+  <p class="note">✅ 数据不会丢。暂停只是停服务，故事和录音都还在。</p>
+</div>
+
+<div class="card">
+  <h2>第二步：如果项目没暂停 —— 清缓存</h2>
+  <p>如果控制台里项目是 <b>Active</b>（正常），那就是手机缓存把旧程序"卡"住了：</p>
+  <ol>
+    <li>手机设置 → 应用管理 → 小米浏览器 → 清除数据/缓存。</li>
+    <li>重新打开晚安故事网址，等几秒让它加载新版本。</li>
+    <li>如果安装了桌面图标，长按图标卸载，重新"添加到主屏幕"。</li>
+  </ol>
+</div>
+
+<div class="card">
+  <h2>第三步：还不行？跑个自助诊断</h2>
+  <p>① 打开晚安故事 → 右上角齿轮 → 网络诊断，等它跑完，点"复制结果"。<br>
+  ② 粘贴到下面的框里，然后点"生成汇总"发给我。</p>
+  <pre id="diag"></pre>
+  <textarea id="box" placeholder="把诊断结果粘贴到这里…" style="width:100%;min-height:100px;padding:10px;border-radius:10px;background:#060a1c;color:#f4efe2;border:1px solid rgba(255,255,255,.1);font-size:14px"></textarea>
+  <button class="btn" id="copy">生成汇总并复制</button>
+  <p class="note">新增的"重新初始化云端"和"自动识别项目暂停"功能还没上线（我这边推送被网络挡住了）。你当前用的仍是旧版诊断，跑到"账号：未登录"就停属正常，把停之前的内容发我即可。</p>
+</div>
+
+<script>
+document.getElementById('copy').onclick=function(){
+  var t='【同步急救·诊断结果】\n'+(document.getElementById('box').value.trim()||'（未粘贴）');
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){alert('已复制，回到聊天窗口粘贴发我')});}
+  else{var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');alert('已复制')}catch(e){alert('请长按手动复制')}document.body.removeChild(ta);}
+};
+</script>
+</body>
+</html>

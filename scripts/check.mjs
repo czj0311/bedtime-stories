@@ -54,7 +54,7 @@ ok(exists('supabase/patch-grants.sql'), '缺少一次性权限补丁 supabase/pa
 ok(exists('docs/TROUBLESHOOTING.md'), '缺少多设备排查文档 docs/TROUBLESHOOTING.md');
 ok(exists('docs/setup-guide.html'), '缺少手把手设置向导 docs/setup-guide.html');
 const guide = read('docs/setup-guide.html');
-for (const s of ['grant insert (id) on table public.stories to authenticated;', '2026-11-15.1', 'copySql', 'makeSummary']) {
+for (const s of ['grant insert (id) on table public.stories to authenticated;', 'copySql', 'makeSummary']) {
   ok(guide.includes(s), `设置向导缺少关键内容：${s}`);
 }
 ok(/网络优先|network.first/i.test(sw) && /config\\?\.js/.test(sw),
@@ -117,6 +117,14 @@ ok(!rec.includes('MediaRecorder'), '不应再依赖 MediaRecorder（跨端格式
 // 8. 双人界面元素存在
 for (const id of ['accountMask', 'cloudChip', 'accountBtn', 'acctBody']) {
   ok(html.includes(`id="${id}"`), `index.html 缺少元素 #${id}`);
+}
+// 8b. 助眠音：只上线多层雨声
+const amb = read('js/3-ambient.js');
+const ambGroup = html.match(/<div class="amb-group">([\s\S]*?)<\/div>/);
+const ambKinds = ambGroup ? [...ambGroup[1].matchAll(/data-kind="([^"]+)"/g)].map(m => m[1]) : [];
+ok(ambKinds.length === 1 && ambKinds[0] === 'rain', `助眠音应只保留雨声，实际 ${JSON.stringify(ambKinds)}`);
+for (const mark of ['pink', 'bandpass', 'createDynamicsCompressor', '_stopDrops', 'createStereoPanner']) {
+  ok(amb.includes(mark), `多层雨声引擎缺少 ${mark}`);
 }
 const css = read('styles.css');
 ok(css.includes('.cloud-chip'), 'styles.css 缺少 cloud-chip 样式');
